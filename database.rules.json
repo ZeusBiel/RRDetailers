@@ -1,0 +1,28 @@
+{
+  "rules": {
+    ".read": "auth != null",
+    ".write": "auth != null",
+    "clientes": {
+      ".indexOn": ["nomeNormalizado"],
+      "$id": {
+        // o ID deve ser o nome normalizado (lowercase, sem acentos, com hífen)
+        ".validate": "$id.matches(/^[a-z0-9-]+$/)",
+        "nomeCompleto": { ".validate": "newData.isString() && newData.val().length >= 4" },
+        "nomeNormalizado": { ".validate": "newData.isString() && newData.val().matches(/^[a-z0-9-]+$/)" },
+        "carro": { ".validate": "!newData.exists() || newData.isString()" },
+        "placa": { ".validate": "!newData.exists() || newData.isString()" },
+        "telefone": { ".validate": "!newData.exists() || newData.isString()" },
+        "servicos": {
+          ".validate": "newData.hasChildren()",
+          "$idx": {
+            "descricao": { ".validate": "newData.isString() && newData.val().length > 0" },
+            "valor": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+            "data": { ".validate": "!newData.exists() || newData.isString()" }
+          }
+        },
+        "criadoEm": { ".validate": "!newData.exists() || newData.isNumber()" },
+        "atualizadoEm": { ".validate": "!newData.exists() || newData.isNumber()" }
+      }
+    }
+  }
+}
