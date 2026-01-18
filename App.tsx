@@ -43,6 +43,8 @@ const Navigator = () => {
           headerTitleStyle: { fontWeight: '900' },
           contentStyle: { backgroundColor: '#080f1f' },
           headerShadowVisible: false,
+          headerBackVisible: true,
+          headerBackTitleVisible: false,
         }}
       >
         {user ? (
@@ -53,12 +55,13 @@ const Navigator = () => {
               component={ClientFormScreen}
               options={({ route }) => ({
                 title: route.params?.client ? 'Editar cliente' : 'Novo cliente',
+                headerBackVisible: true,
               })}
             />
             <Stack.Screen
               name="Services"
               component={ServicesCatalogScreen}
-              options={{ title: 'Serviços disponíveis' }}
+              options={{ title: 'Serviços disponíveis', headerBackVisible: true }}
             />
           </>
         ) : (
