@@ -1,7 +1,7 @@
 import { NavigationContainer, DefaultTheme } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { StatusBar } from 'expo-status-bar';
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, TouchableOpacity, View, Text } from 'react-native';
 import { enableScreens } from 'react-native-screens';
 
 import { AuthProvider, useAuth } from './src/context/AuthContext';
@@ -19,7 +19,7 @@ const AppTheme = {
   ...DefaultTheme,
   colors: {
     ...DefaultTheme.colors,
-    background: '#eef2f7',
+    background: '#080f1f',
   },
 };
 
@@ -44,7 +44,6 @@ const Navigator = () => {
           contentStyle: { backgroundColor: '#080f1f' },
           headerShadowVisible: false,
           headerBackVisible: true,
-          headerBackTitleVisible: false,
         }}
       >
         {user ? (
@@ -53,15 +52,46 @@ const Navigator = () => {
             <Stack.Screen
               name="ClientForm"
               component={ClientFormScreen}
-              options={({ route }) => ({
+              options={({ route, navigation }) => ({
                 title: route.params?.client ? 'Editar cliente' : 'Novo cliente',
                 headerBackVisible: true,
+                headerLeft: () => (
+                  <TouchableOpacity onPress={navigation.goBack} style={{ paddingHorizontal: 12 }}>
+                    <Text
+                      style={{
+                        color: '#e2e8f0',
+                        fontWeight: '900',
+                        fontSize: 20,
+                        includeFontPadding: false,
+                      }}
+                    >
+                      ←
+                    </Text>
+                  </TouchableOpacity>
+                ),
               })}
             />
             <Stack.Screen
               name="Services"
               component={ServicesCatalogScreen}
-              options={{ title: 'Serviços disponíveis', headerBackVisible: true }}
+              options={({ navigation }) => ({
+                title: 'Serviços disponíveis',
+                headerBackVisible: true,
+                headerLeft: () => (
+                  <TouchableOpacity onPress={navigation.goBack} style={{ paddingHorizontal: 12 }}>
+                    <Text
+                      style={{
+                        color: '#e2e8f0',
+                        fontWeight: '900',
+                        fontSize: 20,
+                        includeFontPadding: false,
+                      }}
+                    >
+                      ←
+                    </Text>
+                  </TouchableOpacity>
+                ),
+              })}
             />
           </>
         ) : (

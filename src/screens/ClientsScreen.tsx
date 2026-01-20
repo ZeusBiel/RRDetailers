@@ -3,6 +3,7 @@ import {
   ActivityIndicator,
   Alert,
   FlatList,
+  useWindowDimensions,
   Platform,
   SafeAreaView,
   StyleSheet,
@@ -29,6 +30,9 @@ export const ClientsScreen = ({ navigation }: Props) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [search, setSearch] = useState('');
+  const { width } = useWindowDimensions();
+  const horizontal = width < 400 ? 14 : 24;
+  const topPad = width < 400 ? 14 : 24;
 
   useEffect(() => {
     const unsubscribe = subscribeToClients(
@@ -97,7 +101,7 @@ export const ClientsScreen = ({ navigation }: Props) => {
   };
 
   return (
-    <SafeAreaView style={styles.safe}>
+    <SafeAreaView style={[styles.safe, { paddingHorizontal: horizontal, paddingTop: topPad }]}>
       <View style={styles.header}>
         <View style={{ flex: 1 }}>
           <Text style={styles.kicker}>Painel</Text>
@@ -145,7 +149,10 @@ export const ClientsScreen = ({ navigation }: Props) => {
         <FlatList
           data={filteredClients}
           keyExtractor={(item) => item.id}
-          contentContainerStyle={filteredClients.length === 0 && styles.emptyList}
+          contentContainerStyle={[
+            filteredClients.length === 0 && styles.emptyList,
+            { paddingBottom: 24 },
+          ]}
           renderItem={({ item }) => (
             <ClientCard
               client={item}

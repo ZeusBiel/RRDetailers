@@ -9,6 +9,7 @@ import {
   Text,
   TouchableOpacity,
   View,
+  useWindowDimensions,
 } from 'react-native';
 
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -39,6 +40,8 @@ const makeEmptyService = (): ServiceEntry => {
 
 export const ClientFormScreen = ({ route, navigation }: Props) => {
   const existingClient = route.params?.client;
+  const { width } = useWindowDimensions();
+  const horizontal = width < 400 ? 14 : 20;
 
   const [form, setForm] = useState<ClientFormValues>({
     nomeCompleto: existingClient?.nomeCompleto ?? '',
@@ -149,7 +152,7 @@ export const ClientFormScreen = ({ route, navigation }: Props) => {
         style={{ flex: 1 }}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
-        <ScrollView contentContainerStyle={styles.container}>
+        <ScrollView contentContainerStyle={[styles.container, { paddingHorizontal: horizontal }]}>
           <View style={styles.header}>
             <Text style={styles.kicker}>Cadastro</Text>
             <Text style={styles.title}>{existingClient ? 'Editar cliente' : 'Novo cliente'}</Text>

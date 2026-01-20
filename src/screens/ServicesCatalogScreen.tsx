@@ -10,6 +10,7 @@ import {
   TextInput,
   TouchableOpacity,
   View,
+  useWindowDimensions,
 } from 'react-native';
 
 import {
@@ -25,6 +26,8 @@ export const ServicesCatalogScreen = () => {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+  const { width } = useWindowDimensions();
+  const horizontal = width < 400 ? 14 : 20;
 
   useEffect(() => {
     const unsubscribe = subscribeToCatalog(
@@ -86,7 +89,7 @@ export const ServicesCatalogScreen = () => {
         style={{ flex: 1 }}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
-        <View style={styles.container}>
+        <View style={[styles.container, { paddingHorizontal: horizontal, paddingBottom: 24 }]}>
           <View style={styles.header}>
             <Text style={styles.kicker}>Catálogo</Text>
             <Text style={styles.title}>Serviços disponíveis</Text>
@@ -158,6 +161,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingBottom: 24,
     gap: 12,
+    minHeight: '100%',
   },
   header: {
     marginTop: 12,
